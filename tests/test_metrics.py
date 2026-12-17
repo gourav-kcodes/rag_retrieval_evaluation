@@ -1,8 +1,7 @@
 """
 Sanity checks for the retrieval metrics, faithfulness scoring, and
 retrievers — using small, hand-constructed examples where the correct
-answer can be verified independently, the same philosophy as the metric
-formulas being written out explicitly rather than imported as a black box.
+answer can be verified independently.
 """
 
 import math
