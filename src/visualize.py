@@ -56,9 +56,7 @@ def per_k_plot(results_by_retriever: dict, k_values: list[int], save_path: str) 
 
 def difficulty_breakdown_plot(difficulty_results: dict, save_path: str) -> None:
     """Shows the same metric for each retriever, split by easy (lexically
-    aligned) vs hard (paraphrased) questions — this is where the real
-    difference between retrievers, and the real limitation of lexical
-    retrieval generally, actually shows up."""
+    aligned) vs hard (paraphrased) questions."""
     metrics = ["precision@3", "recall@3", "ndcg@3", "mrr"]
     retrievers = list(difficulty_results.keys())
 
