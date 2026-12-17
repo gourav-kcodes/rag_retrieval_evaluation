@@ -1,6 +1,6 @@
 """
 Two retrievers, sharing a common interface, so the evaluation harness can
-compare them directly rather than just trusting one method blindly.
+compare them directly.
 
 TF-IDF + cosine similarity is the classic vector-space baseline. BM25 is a
 generally stronger keyword-ranking function that accounts for document
