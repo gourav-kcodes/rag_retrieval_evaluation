@@ -2,8 +2,7 @@
 Interactive demo: type a question, see what gets retrieved, see the
 generated answer, and see its faithfulness score — all in one screen, so
 the gap between "retrieval found the right thing" and "the answer is
-actually grounded in it" is visible in real time, not just in a results
-table.
+actually grounded in it" is visible in real time.
 
 Run with: streamlit run app.py
 """
