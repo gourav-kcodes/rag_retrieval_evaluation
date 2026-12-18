@@ -19,7 +19,7 @@ source document - and falls apart on questions that don't:
 
 ![Retrieval quality collapses on paraphrased questions](results/figures/difficulty_breakdown.png)
 
-This is the most important finding in this project, and it's also
+This is the important finding in this project, and it's also
 the most common blind spot in RAG demos: if you only test with questions
 that happen to reuse the document's own words, both TF-IDF and BM25 will
 look almost perfect. The moment a question is phrased differently from the
@@ -43,7 +43,7 @@ mathematically impossible for it to introduce unsupported content. But
 correctness is low, because the extracted sentence is usually much longer
 and more verbose than the short reference answer, so token-level overlap
 with the reference is poor even when the right information was retrieved.
-This is the whole reason these two metrics need to be reported
+This is the reason these two metrics need to be reported
 separately, an answer can be perfectly grounded and still score poorly on
 matching a reference, and an answer can match a reference's wording closely
 while still introducing claims the context never made. Neither metric
@@ -70,7 +70,7 @@ alone tells the full story.
 
 **Retrieval metrics** - implemented from scratch in `src/evaluation.py`:
 - **Precision@k / Recall@k** - standard set-overlap metrics.
-- **MRR** (Mean Reciprocal Rank) — rewards finding a relevant document
+- **MRR** (Mean Reciprocal Rank) - rewards finding a relevant document
   early, regardless of how many relevant documents exist.
 - **nDCG@k** - rewards relevant documents for appearing early, not just
   for appearing somewhere in the top k.
