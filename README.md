@@ -1,7 +1,6 @@
 # RAG with a Real Retrieval Evaluation Harness
 
-A retrieval-augmented generation system where the evaluation is the actual
-point - not just does it answer questions, but precision/recall/nDCG at
+A retrieval-augmented generation system, precision/recall/nDCG at
 the retrieval stage, and separately scored correctness and faithfulness at
 the generation stage, with a labeled question set built specifically to
 expose where retrieval breaks down.
@@ -20,7 +19,7 @@ source document - and falls apart on questions that don't:
 
 ![Retrieval quality collapses on paraphrased questions](results/figures/difficulty_breakdown.png)
 
-This is the single most important finding in this project, and it's also
+This is the most important finding in this project, and it's also
 the most common blind spot in RAG demos: if you only test with questions
 that happen to reuse the document's own words, both TF-IDF and BM25 will
 look almost perfect. The moment a question is phrased differently from the
@@ -95,8 +94,7 @@ them out is the actual point of building an evaluation harness:
   not a guarantee of it (see Limitations).
 - **LLM-judge faithfulness** (optional, only runs with an API key): asks
   Claude to directly rate whether an answer is supported, partially
-  supported, or unsupported by the retrieved context - a more semantic
-  check than lexical overlap, at the cost of needing an API call per answer.
+  supported, or unsupported by the retrieved context.
 
 ## Limitations
 
@@ -111,8 +109,7 @@ them out is the actual point of building an evaluation harness:
   context, which means an answer that reuses real context words but
   combines them into a claim the context never actually made would still
   score as faithful. The optional LLM-judge faithfulness check is more
-  resistant to this failure mode, but it wasn't run by default in the
-  results above, since it requires an API key.
+  resistant to this failure mode.
 - **Only 10 "hard" questions exist**, all written by the same person who
   wrote the corpus. A larger, independently-written paraphrase set would
   give a more reliable estimate of how much retrieval quality really drops
@@ -124,7 +121,7 @@ them out is the actual point of building an evaluation harness:
   real exam" and "high test error" are related ideas if the words don't
   overlap. A dense embedding retriever (or a hybrid of lexical + dense)
   would be the natural next step to address this specific, demonstrated
-  weakness, rather than a generic "could be improved" gesture.
+  weakness.
 
 ## Project structure
 
