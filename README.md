@@ -113,7 +113,7 @@ them out is the actual point of building an evaluation harness:
 - **Only 10 "hard" questions exist**, all written by the same person who
   wrote the corpus. A larger, independently-written paraphrase set would
   give a more reliable estimate of how much retrieval quality really drops
-  - the direction of the effect (it drops) is clear; the precise size of
+  the direction of the effect (it drops) is clear; the precise size of
   the drop is not pinned down to the last decimal by 10 examples.
 - **Neither retriever uses semantic embeddings.** TF-IDF and BM25 are both
   fundamentally keyword-matching methods, which is exactly why they
@@ -178,7 +178,7 @@ pytest tests/ -v
 
 The tests check the metric formulas against hand-computed expected values
 (for example, nDCG@3 on a small ranked list with a known relevant document
-at rank 2), not just that the code runs without crashing.
+at rank 2).
 
 ## References
 
