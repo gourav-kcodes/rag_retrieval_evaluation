@@ -68,9 +68,7 @@ alone tells the full story.
 - **BM25**, which improves on plain term-frequency scoring with length
   normalization and term-frequency saturation.
 
-**Retrieval metrics** - implemented from scratch in `src/evaluation.py`,
-not imported from a library, because the formulas are short and writing
-them out is the actual point of building an evaluation harness:
+**Retrieval metrics** - implemented from scratch in `src/evaluation.py`:
 - **Precision@k / Recall@k** - standard set-overlap metrics.
 - **MRR** (Mean Reciprocal Rank) — rewards finding a relevant document
   early, regardless of how many relevant documents exist.
